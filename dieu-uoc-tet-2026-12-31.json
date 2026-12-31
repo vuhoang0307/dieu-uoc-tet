@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "wishes": [
+    {
+      "id": "o1",
+      "year": 2026,
+      "title": "Học guitar",
+      "content": "",
+      "category": "study",
+      "status": "missed",
+      "reflection": "",
+      "carriedFrom": null,
+      "createdAt": "2025-12-31T15:00:00.000Z",
+      "doneAt": null
+    },
+    {
+      "id": "x1",
+      "year": 2027,
+      "title": "Tiết kiệm 50 triệu",
+      "content": "",
+      "category": "money",
+      "status": "done",
+      "reflection": "",
+      "carriedFrom": null,
+      "createdAt": "2026-12-31T15:00:00.000Z",
+      "doneAt": "2026-12-31T11:34:51.282Z"
+    }
+  ],
+  "yearNotes": {},
+  "reviewed": [
+    2026
+  ]
+}

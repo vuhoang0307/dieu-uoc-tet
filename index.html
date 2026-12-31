@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Điều Ước Tết</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🌸 Điều Ước Tết</div>
+    <nav class="year-nav" aria-label="Chọn năm">
+      <button id="prevYear" class="icon" type="button" aria-label="Năm trước">‹</button>
+      <div class="year-label">
+        <strong id="yearCanChi"></strong>
+        <small id="yearNum"></small>
+      </div>
+      <button id="nextYear" class="icon" type="button" aria-label="Năm sau">›</button>
+    </nav>
+    <div class="top-actions">
+      <button id="reviewBtn" class="ghost" type="button" hidden></button>
+      <button id="musicBtn" class="icon" type="button" aria-pressed="false" title="Bật nhạc">🔇</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 id="heroTitle"></h1>
+      <p id="heroSub"></p>
+    </section>
+
+    <div class="stage" id="stage">
+      <svg id="tree" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="petal" cx="50%" cy="95%" r="95%">
+            <stop offset="0" stop-color="#d81b60"/>
+            <stop offset=".4" stop-color="#f48fb1"/>
+            <stop offset="1" stop-color="#fde4ec"/>
+          </radialGradient>
+          <g id="flower">
+            <ellipse cx="0" cy="-6" rx="4.6" ry="6.4" fill="url(#petal)"/>
+            <ellipse cx="0" cy="-6" rx="4.6" ry="6.4" fill="url(#petal)" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-6" rx="4.6" ry="6.4" fill="url(#petal)" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-6" rx="4.6" ry="6.4" fill="url(#petal)" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-6" rx="4.6" ry="6.4" fill="url(#petal)" transform="rotate(288)"/>
+            <circle r="2.4" fill="#ad1457"/>
+            <g fill="#ffd54f">
+              <circle cx="0" cy="-3.4" r=".9"/><circle cx="3.2" cy="-1" r=".9"/><circle cx="2" cy="2.8" r=".9"/>
+              <circle cx="-2" cy="2.8" r=".9"/><circle cx="-3.2" cy="-1" r=".9"/>
+            </g>
+          </g>
+          <g id="bud">
+            <ellipse rx="3.4" ry="4.8" fill="#e75a8c"/>
+            <path d="M-3.4 2 Q0 8 3.4 2" fill="#5d7a3a"/>
+          </g>
+          <path id="leaf" d="M0 0 Q6 -6 14 0 Q6 5 0 0Z" fill="#6b8e3a"/>
+        </defs>
+        <text x="500" y="590" text-anchor="middle" class="watermark">Vạn Sự Như Ý</text>
+        <g id="branches"></g>
+        <g id="blossoms"></g>
+      </svg>
+      <div id="tags" class="tags"></div>
+      <p id="emptyHint" class="empty-hint">Cành đào còn trống. Hãy treo điều ước đầu tiên nhé!</p>
+    </div>
+
+    <div class="cta">
+      <button id="addBtn" class="primary big" type="button">🧧 Treo điều ước</button>
+    </div>
+
+    <section id="listSection" class="panel" hidden>
+      <h2>Điều ước năm nay <span id="listCount" class="muted"></span></h2>
+      <ul id="wishList" class="wish-list"></ul>
+    </section>
+
+    <section id="yearNoteSection" class="panel" hidden>
+      <h2>💭 Cảm nghĩ khi nhìn lại năm</h2>
+      <blockquote id="yearNote"></blockquote>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <button id="exportBtn" class="ghost" type="button">💾 Sao lưu ra file</button>
+    <button id="importBtn" class="ghost" type="button">📂 Khôi phục từ file</button>
+    <p class="muted">Dữ liệu chỉ được lưu trên trình duyệt này. Hãy sao lưu định kỳ.</p>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+  </footer>
+
+  <!-- Thêm điều ước / Sửa -->
+  <dialog id="wishDialog">
+    <form id="wishForm" class="sheet" novalidate>
+      <h2 id="wishDialogTitle"></h2>
+      <label class="field">
+        <span>Điều ước</span>
+        <input name="wishTitle" class="input" maxlength="60" required autocomplete="off" placeholder="VD: Cả nhà luôn khỏe mạnh">
+      </label>
+      <label class="field">
+        <span>Chi tiết (tùy chọn)</span>
+        <textarea name="wishContent" class="input" rows="4" maxlength="1000" placeholder="Viết thêm về mong muốn, kế hoạch để đạt được..."></textarea>
+      </label>
+      <fieldset class="field">
+        <legend>Danh mục</legend>
+        <div id="catChips" class="chips"></div>
+      </fieldset>
+      <div class="row-end">
+        <button type="button" class="ghost dark" data-close>Hủy</button>
+        <button id="wishSubmit" type="submit" class="primary"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Xem điều ước -->
+  <dialog id="viewDialog">
+    <div class="sheet">
+      <article class="wish-card">
+        <div id="vCat" class="wc-cat"></div>
+        <h2 id="vTitle"></h2>
+        <p id="vContent" class="wc-content"></p>
+        <p id="vReflection" class="wc-reflection" hidden></p>
+        <p id="vMeta" class="wc-meta"></p>
+        <div id="vStamp" class="stamp" hidden></div>
+      </article>
+      <div class="row-end">
+        <button id="vDelete" type="button" class="ghost dark danger">🗑️ Xóa</button>
+        <button id="vEdit" type="button" class="ghost dark">✏️ Sửa</button>
+        <button id="vToggle" type="button" class="primary"></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Nhìn lại năm cũ -->
+  <dialog id="reviewDialog" class="wide">
+    <form id="reviewForm" class="sheet">
+      <h2 id="reviewTitle"></h2>
+      <p class="muted">Điều ước nào đã thành hiện thực? Điều gì bạn muốn mang tiếp sang năm mới?</p>
+      <ol id="reviewList" class="review-list"></ol>
+      <label class="field">
+        <span>Cảm nghĩ về năm cũ (tùy chọn)</span>
+        <textarea name="yearNote" class="input" rows="3" maxlength="2000" placeholder="Một năm đã qua, bạn thấy thế nào?"></textarea>
+      </label>
+      <div class="row-end">
+        <button type="button" class="ghost dark" data-close>Để sau</button>
+        <button type="submit" class="primary">Hoàn tất nhìn lại</button>
+      </div>
+    </form>
+  </dialog>
+
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <audio id="bgm" src="assets/nhac-tet.mp3" loop preload="none"></audio>
+  <audio id="sfxFireworks" src="assets/phaohoa.mp3" preload="auto"></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
